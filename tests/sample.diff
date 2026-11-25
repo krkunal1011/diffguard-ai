@@ -1,0 +1,7 @@
+diff --git a/calculator.py b/calculator.py
+--- a/calculator.py
++++ b/calculator.py
+@@ -1,2 +1,2 @@
+ def calculator_total(price, quantity):
+-  return price * quantity
++  return price + quantity
