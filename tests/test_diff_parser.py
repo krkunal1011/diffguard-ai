@@ -8,3 +8,5 @@ def test_parse_diff():
     assert result[0]["filename"] == "calculator.py"
     assert "return price + quantity" in result[0]["added_lines"][0]
     assert "return price * quantity" in result[0]["deleted_lines"][0]
+    assert result[0]["added_line_numbers"] == [2]
+    assert result[0]["deleted_line_numbers"] == [2]
