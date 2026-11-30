@@ -2,6 +2,7 @@ from backend.context.code_analyzer import analyze_code
 from backend.context.code_analyzer import extract_structure_code
 from backend.context.code_analyzer import extract_changed_context
 from backend.context.code_analyzer import analyze_code, find_structure
+from backend.analysis.input_builder import build_analysis_input, build_file_analysis
 
 def test_analyze_code():
     source = """
@@ -78,3 +79,22 @@ def validate_order():
     assert result[0]["changed_line"] == 2
     assert result[0]["structure_name"] == "calculate_total"
     assert "return price * quantity" in result[0]["code"]
+
+def test_build_file_analysis():
+    diff_file = {
+        "filename": "calculator.py",
+        "added_lines": ["return price + quantity"],
+        "deleted_lines": ["return price * quantity"],
+        "added_line_numbers": [2],
+        "deleted_line_numbers": [2],
+    }
+
+    source = """def calculator_total(price, quantity):
+    return price + quantity
+"""
+
+    result = build_file_analysis(diff_file, source)
+
+    assert result["filename"] == "calculator.py"
+    assert result["relevant_context"][0]["structure_name"] == "calculator_total"
+    assert "return price + quantity" in result["relevant_context"][0]["code"] 
