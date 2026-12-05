@@ -19,6 +19,7 @@ def build_file_analysis(diff_file: dict, source: str) -> dict:
 
     return build_analysis_input(diff_file, code_context)
 
+
 def build_repository_analysis(repo_path: str, diff_file: dict) ->dict:
     source =read_file(repo_path, diff_file ["filename"])
 
