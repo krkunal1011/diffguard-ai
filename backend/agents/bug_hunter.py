@@ -9,3 +9,10 @@ class BugFinding(BaseModel):
     line_number: int
     reasoning: str
 
+def analyze_code(analysis_input: dict) -> list[BugFinding]:
+
+    filename = analysis_input["filename"]
+    added_lines = analysis_input["added_lines"]
+    deleted_lines = analysis_input["deleted_lines"]
+    relevant_context =analysis_input["relevant_context"]
+
